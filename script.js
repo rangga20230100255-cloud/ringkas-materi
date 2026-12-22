@@ -1,6 +1,6 @@
 const PROXY_URL = "https://ringkas-proxy.rangga20230100255.workers.dev";
  
-const INTERNAL_MODEL = "openai/gpt-oss-120b";
+const INTERNAL_MODEL = "deepseek/deepseek-r1-0528:free";
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
 const ALLOWED_EXTS = ["pdf", "ppt", "pptx", "doc", "docx", "xls", "xlsx", "txt"];
 
