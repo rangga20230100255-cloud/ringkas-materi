@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ringkas Materi</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#top" class="brand" aria-label="Ringkas Materi">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path class="logo-page" d="M6.5 3.5h9.2l4.8 4.8v14.2a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M15.5 3.8v4.5h4.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path class="logo-line" d="M8.8 12h8M8.8 15.5h6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path class="logo-spark" d="M19.5 13.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">RingkasMateri</span>
+      </a>
+
+      <div class="nav-actions">
+        <button id="btnTheme" class="btn-theme" type="button" aria-label="Ganti tema tampilan">
+          <svg id="iconMoon" class="theme-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          <svg id="iconSun" class="theme-icon hidden" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span id="themeLabel">Terang</span>
+        </button>
+
+        <button id="btnDonateTop" class="btn-accent-sm" type="button">Donasi</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="unggah">
+      <div class="hero-inner">
+        <p class="hero-kicker">RINGKAS MATERI</p>
+
+        <h1 class="hero-title">
+          <span class="line-dim">Jadi Gak Ribet</span>
+          <span class="line-bright">
+            Buat Paham Materimu
+            <span class="inline-badge" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <rect class="badge-frame" x="5" y="7" width="24" height="28" rx="6" stroke="currentColor" stroke-width="2"/>
+                <path class="badge-lines" d="M10.5 16.5h12M10.5 21.5h9M10.5 26.5h6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path class="badge-spark" d="M29 6l1.9 4.4L35.3 12l-4.4 1.6L29 18l-1.9-4.4L22.7 12l4.4-1.6L29 6Z" fill="currentColor"/>
+              </svg>
+            </span>
+          </span>
+        </h1>
+
+        <p class="hero-sub">
+          Materimu tetap lengkap tanpa dengan inti dan poin-poin penting di dalamnya
+        </p>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Tarik atau pilih berkas materi">
+          <div class="dropzone-glow" aria-hidden="true"></div>
+          <div class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <path d="M6 19.5v2.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path class="drop-arrow" d="M14 17V5M14 5l-4.2 4.2M14 5l4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="drop-title">Tarik berkas ke sini atau klik untuk mengunggah</p>
+          <p class="drop-meta">PDF, PPT/PPTX, DOC/DOCX, XLS/XLSX, TXT · Maksimal 50 MB · Untuk satu materi</p>
+          <input id="fileInput" type="file" accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.txt" hidden />
+        </div>
+
+        <div id="progressBox" class="progress-box hidden" aria-live="polite">
+          <div class="progress-head">
+            <span class="progress-head-left">
+              <span class="progress-pulse" aria-hidden="true"></span>
+              <span id="progressLabel">Menyiapkan berkas...</span>
+            </span>
+            <span class="progress-head-right">
+              <button id="btnProgressPreview" class="btn-inline-preview hidden" type="button">Pratinjau</button>
+              <span id="progressPercent">0%</span>
+            </span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="library" id="materi">
+      <div class="library-inner">
+        <div class="library-head">
+          <div>
+            <h2 class="library-title">Materi Tersimpan</h2>
+            <p class="library-sub">Berkas tetap tersimpan di peramban ini sampai Anda menghapusnya secara manual.</p>
+          </div>
+          <span id="countLabel" class="count-pill">0 berkas</span>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <p>Belum ada materi. Unggah satu berkas di area atas untuk mulai.</p>
+        </div>
+
+        <div id="fileList" class="file-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-accent-bar" aria-hidden="true"></div>
+      <div class="modal-head">
+        <div class="modal-head-left">
+          <span id="modalBadge" class="modal-badge" aria-hidden="true"></span>
+          <h3 id="modalTitle" class="modal-title">Detail</h3>
+        </div>
+        <button id="modalClose" class="modal-close" type="button">Tutup</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal confirm-layer hidden" role="alertdialog" aria-modal="true">
+    <div class="confirm-card" id="confirmCard">
+      <div class="confirm-accent" aria-hidden="true"></div>
+      <div class="confirm-top">
+        <span class="confirm-icon" id="confirmIcon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 4l8.5 15h-17L12 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M12 10v4M12 16.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div>
+          <h3 id="confirmTitle" class="confirm-title">Konfirmasi</h3>
+          <p id="confirmMessage" class="confirm-message">Apakah Anda yakin?</p>
+        </div>
+      </div>
+      <div class="confirm-actions">
+        <button id="confirmCancel" class="btn" type="button">Batal</button>
+        <button id="confirmOk" class="btn danger-solid" type="button">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
