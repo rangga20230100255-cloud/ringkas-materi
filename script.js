@@ -1,6 +1,4 @@
-// Ganti dengan URL Cloudflare Worker Anda, contoh:
-// https://ringkas-proxy.nama-anda.workers.dev
-const PROXY_URL = "https://GANTI-URL-WORKER-ANDA.workers.dev";
+const PROXY_URL = "https://ringkas-proxy.rangga20230100255.workers.dev";
 
 const INTERNAL_MODEL = "deepseek-ai/DeepSeek-V3-0324";
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
