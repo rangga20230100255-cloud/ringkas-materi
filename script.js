@@ -1,5 +1,5 @@
 const PROXY_URL = "https://ringkas-proxy.rangga20230100255.workers.dev";
- 
+
 const INTERNAL_MODEL = "auto";
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
 const ALLOWED_EXTS = ["pdf", "ppt", "pptx", "doc", "docx", "xls", "xlsx", "txt"];
@@ -8,13 +8,66 @@ const DONATION_URL = "https://trakteer.id/kingeto";
 const CREATOR_NAME = "eto";
 const CREATOR_HANDLE = "@kingeto";
 
-const RINGKAS_PROMPT = `Buat materi baru dari materi ini dengan penjelasan yang mudah dipahami, bahasa jelas dan sederhana, tanpa menghilangkan poin penting di setiap paragraf. Untuk materi teknis, tambahkan analogi sederhana bila perlu. Gunakan format Markdown standar: judul, paragraf ringkas, daftar poin, dan tabel Markdown (menggunakan pipa |). 
-JANGAN menulis kode HTML mentah seperti <table> atau <svg> panjang. JANGAN GUNAKAN EMOTICON.`;
+const RINGKAS_PROMPT = `Susun ulang materi ini menjadi dokumen ringkasan HTML yang terstruktur, rapi, konsisten, dan mudah dipahami untuk layar mobile maupun desktop. Jangan menghilangkan poin penting di setiap paragraf. Untuk materi teknis, tambahkan analogi sederhana.
 
-const SYSTEM_PROMPT = `Anda adalah penyusun materi pembelajaran yang rapi, bersih, terstruktur, dan responsif.
-Patuhi instruksi pengguna dengan ketat.
-JANGAN GUNAKAN EMOTICON atau emoji dalam bentuk apa pun.
-Gunakan Markdown standar agar nyaman dibaca di mobile maupun desktop.`;
+WAJIB KELUARKAN HANYA FRAGMEN HTML (tanpa <html>, <head>, <body>, <style>, <script>, <svg>, atau gambar eksternal) dengan struktur dan kelas berikut:
+
+1. Pembungkus utama:
+<div class="rm-sheet">
+  <div class="rm-hero">
+    <h1>Judul Materi</h1>
+    <p>Ringkasan singkat 1-2 kalimat tentang isi materi.</p>
+  </div>
+  ...
+  <div class="rm-footer">Ringkas Materi · disusun untuk memudahkan belajar</div>
+</div>
+
+2. Setiap bagian materi memakai:
+<section class="rm-section">
+  <div class="rm-section-head">
+    <span class="rm-num">1</span>
+    <h2 class="rm-section-title">Judul Bagian</h2>
+  </div>
+  <p>Penjelasan...</p>
+</section>
+
+3. Kotak sorotan (callout) memakai salah satu warna:
+<div class="rm-callout blue"><div class="rm-callout-title">Analogi</div><p>...</p></div>
+<div class="rm-callout green"><div class="rm-callout-title">Inti Konsep</div><p>...</p></div>
+<div class="rm-callout yellow"><div class="rm-callout-title">Catatan Penting</div><p>...</p></div>
+<div class="rm-callout red"><div class="rm-callout-title">Peringatan / Kesalahan Umum</div><p>...</p></div>
+<div class="rm-callout purple"><div class="rm-callout-title">Tambahan</div><p>...</p></div>
+
+4. Perbandingan / kartu sejajar memakai:
+<div class="rm-grid cols-2"> (atau cols-3)
+  <div class="rm-card"><h3>Judul Kecil</h3><p>Isi singkat</p></div>
+  <div class="rm-card"><h3>Judul Kecil</h3><ul class="rm-list"><li>...</li></ul></div>
+</div>
+
+5. Tabel memakai:
+<table class="rm-table">
+  <thead><tr><th>Kolom</th><th>Penjelasan</th></tr></thead>
+  <tbody><tr><td>...</td><td>...</td></tr></tbody>
+</table>
+
+6. Hierarki / bagan sederhana memakai:
+<div class="rm-tree">Isi diagram teks rapi...</div>
+
+7. Daftar memakai:
+<ul class="rm-list"><li>...</li></ul> atau <ol class="rm-list"><li>...</li></ol>
+
+ATURAN KETAT:
+- DILARANG KERAS memakai emoticon atau emoji unicode apa pun.
+- DILARANG memakai tag <style>, <script>, <svg>, <img>, atau tautan eksternal.
+- DILARANG memakai atribut style inline yang panjang; cukup pakai kelas di atas.
+- Selesaikan semua bagian sampai tuntas, jangan berhenti di tengah tabel atau kalimat.
+- Bahasa Indonesia yang jelas, sederhana, dan profesional.`;
+
+const SYSTEM_PROMPT = `Anda adalah penyusun dokumen materi pembelajaran berbasis HTML yang bersih, terstruktur, dan konsisten.
+Keluarkan HANYA fragmen HTML dengan kelas komponen yang ditentukan pengguna (rm-sheet, rm-hero, rm-section, rm-num, rm-section-title, rm-callout, rm-grid, rm-card, rm-table, rm-tree, rm-list, rm-footer).
+JANGAN GUNAKAN EMOTICON atau emoji.
+JANGAN GUNAKAN tag HTML di luar daftar komponen (tidak boleh script, style, svg, img, iframe).
+Jangan pernah membungkus dengan <html> atau <body>.`;
 
 const ICONS = {
   summary: `<svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h10l4 4v11H5v-15Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
@@ -387,13 +440,13 @@ async function buildSummary(text) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: "auto",
+      model: INTERNAL_MODEL,
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: `${RINGKAS_PROMPT}\n\n---\nISI MATERI:\n${cleanText}` }
       ],
-      temperature: 0.35,
-      max_tokens: 4096
+      temperature: 0.3,
+      max_tokens: 4608
     })
   });
 
@@ -410,8 +463,13 @@ async function buildSummary(text) {
     throw new Error(msg);
   }
 
-  const content = data.choices?.[0]?.message?.content;
+  let content = data.choices?.[0]?.message?.content;
   if (!content || !content.trim()) throw new Error("Hasil ringkasan kosong.");
+
+  content = content.trim();
+  const fenceMatch = content.match(/```(?:html)?\s*([\s\S]*?)```/i);
+  if (fenceMatch) content = fenceMatch[1].trim();
+
   return content;
 }
 
@@ -518,7 +576,7 @@ async function executeRecord(fileId) {
 
     setProgress(true, "Eksekusi selesai. Hasil siap diunduh sebagai PDF.", 100, true);
     await refreshList();
-    showToast("success", "Eksekusi selesai", "Hasil sudah siap. Anda dapat melihat hasil atau mengunduh PDF.");
+    showToast("success", "Eksekusi selesai", "Hasil sudah siap. Anda dapat melihat hasil atau mencetak PDF.");
     setTimeout(() => setProgress(false), 2200);
   } catch (err) {
     console.error(err);
@@ -578,7 +636,7 @@ function renderList() {
         <button class="btn primary" type="button" disabled>Sedang Dieksekusi</button>
       `;
     } else if (file.summaryStatus === "done" || file.summaryStatus === "ready") {
-      statusHtml = `<p class="file-status">Eksekusi selesai. Hasil siap dibaca dan diunduh sebagai PDF.</p>`;
+      statusHtml = `<p class="file-status">Eksekusi selesai. Hasil siap dibaca dan dicetak menjadi PDF.</p>`;
       actionsHtml = `
         <button class="btn primary" data-action="download-pdf" data-id="${file.id}" type="button">Unduh PDF</button>
         <button class="btn" data-action="summary" data-id="${file.id}" type="button">Lihat Hasil</button>
@@ -713,31 +771,104 @@ function openPreviewModal(file) {
   });
 }
 
-function sanitizeSummaryHtml(html) {
+const ALLOWED_TAGS = new Set([
+  "DIV", "SECTION", "ARTICLE", "HEADER", "FOOTER",
+  "H1", "H2", "H3", "H4", "P", "UL", "OL", "LI",
+  "TABLE", "THEAD", "TBODY", "TR", "TH", "TD",
+  "PRE", "CODE", "STRONG", "B", "EM", "I",
+  "BLOCKQUOTE", "BR", "HR", "SPAN", "MARK", "SUP", "SUB"
+]);
+
+const ALLOWED_CLASS_PREFIXES = ["rm-", "cols-"];
+const ALLOWED_EXACT_CLASSES = ["blue", "yellow", "green", "red", "purple"];
+
+function isAllowedClass(cls) {
+  if (!cls) return false;
+  if (ALLOWED_EXACT_CLASSES.includes(cls)) return true;
+  return ALLOWED_CLASS_PREFIXES.some((p) => cls.startsWith(p));
+}
+
+function sanitizeStructuredHtml(html) {
   const parser = new DOMParser();
-  const doc = parser.parseFromString(`<div>${html}</div>`, "text/html");
-  doc.querySelectorAll("script, iframe, object, embed, link, meta").forEach((el) => el.remove());
-  doc.querySelectorAll("*").forEach((el) => {
-    [...el.attributes].forEach((attr) => {
-      const name = attr.name.toLowerCase();
-      const val = attr.value.toLowerCase();
-      if (name.startsWith("on")) el.removeAttribute(attr.name);
-      if ((name === "href" || name === "src") && val.startsWith("javascript:")) {
-        el.removeAttribute(attr.name);
+  const doc = parser.parseFromString(`<div id="rm-root">${html}</div>`, "text/html");
+  const root = doc.getElementById("rm-root");
+
+  const walk = (node) => {
+    [...node.children].forEach((el) => {
+      const tag = el.tagName.toUpperCase();
+
+      if (!ALLOWED_TAGS.has(tag)) {
+        el.remove();
+        return;
       }
+
+      [...el.attributes].forEach((attr) => {
+        const name = attr.name.toLowerCase();
+        if (name === "class") {
+          const safe = attr.value
+            .split(/\s+/)
+            .filter(isAllowedClass)
+            .join(" ");
+          if (safe) el.setAttribute("class", safe);
+          else el.removeAttribute("class");
+        } else if (name === "colspan" || name === "rowspan") {
+          if (!/^\d+$/.test(attr.value)) el.removeAttribute(attr.name);
+        } else {
+          el.removeAttribute(attr.name);
+        }
+      });
+
+      walk(el);
     });
+  };
+
+  walk(root);
+  return root.innerHTML;
+}
+
+function normalizeMarkdownLegacy(md) {
+  let text = md || "";
+  text = text.replace(/<svg[\s\S]*?<\/svg>/gi, "");
+  text = text.replace(/[☐□■▪☑]/g, "-");
+  text = text.replace(/^(?: {4}|\t)+/gm, "");
+  text = text.replace(/\\\[([\s\S]*?)\\\]/g, (_, expr) => {
+    return `\n\n${expr.replace(/\\oplus/g, "⊕").replace(/\\left|\\right/g, "").replace(/_\{([^}]*)\}/g, "_$1").replace(/\s+/g, " ").trim()}\n\n`;
   });
-  return doc.body.firstChild.innerHTML;
+  return text.trim();
+}
+
+function renderSummaryToHtml(summary) {
+  const raw = String(summary || "").trim();
+
+  if (/<div\s+class="rm-sheet"|<section\s+class="rm-section"|<div\s+class="rm-hero"/i.test(raw)) {
+    const safe = sanitizeStructuredHtml(raw);
+    return /<div\s+class="rm-sheet"/i.test(safe)
+      ? safe
+      : `<div class="rm-sheet">${safe}</div>`;
+  }
+
+  const normalized = normalizeMarkdownLegacy(raw);
+  const parsed = marked.parse(normalized, { breaks: true, gfm: true });
+  const safeLegacy = sanitizeStructuredHtml(parsed.replace(/<(?!\/?(?:div|section|article|header|footer|h[1-4]|p|ul|ol|li|table|thead|tbody|tr|th|td|pre|code|strong|b|em|i|blockquote|br|hr|span|mark|sup|sub)\b)[^>]+>/gi, ""));
+
+  return `
+    <div class="rm-sheet">
+      <div class="rm-hero">
+        <h1>Ringkasan Materi</h1>
+        <p>Disusun otomatis dengan struktur yang rapi.</p>
+      </div>
+      <div class="rm-legacy-md">${safeLegacy}</div>
+    </div>
+  `;
 }
 
 function openSummaryModal(file) {
   const wrapper = document.createElement("div");
 
   if (file.summary) {
-    const rawHtml = marked.parse(file.summary, { breaks: true });
     const content = document.createElement("div");
     content.className = "summary-content";
-    content.innerHTML = sanitizeSummaryHtml(rawHtml);
+    content.innerHTML = renderSummaryToHtml(file.summary);
     wrapper.appendChild(content);
 
     const actions = document.createElement("div");
@@ -763,48 +894,11 @@ function openSummaryModal(file) {
   });
 }
 
-function buildPdfHtml(file) {
-  const rawHtml = marked.parse(file.summary || "", { breaks: true });
-  const clean = sanitizeSummaryHtml(rawHtml);
-  const container = document.createElement("div");
-  container.style.width = "100%";
-  container.style.maxWidth = "794px";
-  container.style.margin = "0 auto";
-  container.style.padding = "28px";
-  container.style.background = "#ffffff";
-  container.style.color = "#0f172a";
-  container.style.fontFamily = "Inter, Segoe UI, system-ui, sans-serif";
-  container.style.fontSize = "13px";
-  container.style.lineHeight = "1.65";
-
-  container.innerHTML = `
-    <div style="border-bottom:1px solid #d9e1ec;padding-bottom:12px;margin-bottom:18px;">
-      <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#0e9f6e;">RINGKAS MATERI</div>
-      <div style="font-size:18px;font-weight:800;margin-top:4px;color:#060913;">${escapeHtml(file.name)}</div>
-    </div>
-    <div class="pdf-content">${clean}</div>
-  `;
-
-  container.querySelectorAll("svg, img").forEach((el) => {
-    el.style.maxWidth = "100%";
-    el.style.height = "auto";
-    el.style.display = "block";
-    el.style.margin = "14px auto";
-  });
-
-  container.querySelectorAll("table").forEach((tbl) => {
-    tbl.style.width = "100%";
-    tbl.style.borderCollapse = "collapse";
-    tbl.style.fontSize = "12px";
-  });
-
-  container.querySelectorAll("th, td").forEach((cell) => {
-    cell.style.border = "1px solid #cbd5e1";
-    cell.style.padding = "6px 8px";
-    cell.style.textAlign = "left";
-  });
-
-  return container;
+function buildPrintableArea(file) {
+  const area = document.createElement("div");
+  area.id = "printArea";
+  area.innerHTML = renderSummaryToHtml(file.summary || "");
+  return area;
 }
 
 async function downloadSummaryPdf(file) {
@@ -813,43 +907,26 @@ async function downloadSummaryPdf(file) {
     return;
   }
 
-  if (typeof window.html2pdf === "undefined") {
-    showToast("error", "Gagal membuat PDF", "Pustaka PDF belum termuat.");
-    return;
-  }
+  const oldArea = document.getElementById("printArea");
+  if (oldArea) oldArea.remove();
 
-  showToast("info", "Menyiapkan PDF", "Hasil sedang disusun menjadi berkas PDF.");
+  const area = buildPrintableArea(file);
+  document.body.appendChild(area);
 
-  const container = buildPdfHtml(file);
-  const mount = document.createElement("div");
-  mount.style.position = "fixed";
-  mount.style.left = "-9999px";
-  mount.style.top = "0";
-  mount.appendChild(container);
-  document.body.appendChild(mount);
+  showToast("info", "Menyiapkan cetak PDF", "Pada dialog cetak, pilih tujuan Simpan sebagai PDF.");
 
-  const baseName = file.name.replace(/\.[^.]+$/, "");
+  const cleanup = () => {
+    const el = document.getElementById("printArea");
+    if (el) el.remove();
+    window.removeEventListener("afterprint", cleanup);
+  };
 
-  try {
-    await html2pdf()
-      .set({
-        margin: 10,
-        filename: `${baseName}-ringkasan.pdf`,
-        image: { type: "jpeg", quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
-        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-        pagebreak: { mode: ["css", "legacy"] }
-      })
-      .from(container)
-      .save();
+  window.addEventListener("afterprint", cleanup);
 
-    showToast("success", "PDF selesai diunduh", `${baseName}-ringkasan.pdf`);
-  } catch (err) {
-    console.error(err);
-    showToast("error", "Gagal membuat PDF", "Terjadi kendala saat menyusun dokumen PDF.");
-  } finally {
-    mount.remove();
-  }
+  setTimeout(() => {
+    window.print();
+    setTimeout(cleanup, 2500);
+  }, 250);
 }
 
 function openDonationModal() {
