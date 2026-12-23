@@ -8,66 +8,98 @@ const DONATION_URL = "https://trakteer.id/kingeto";
 const CREATOR_NAME = "eto";
 const CREATOR_HANDLE = "@kingeto";
 
-const RINGKAS_PROMPT = `Susun ulang materi ini menjadi dokumen ringkasan HTML yang terstruktur, rapi, konsisten, dan mudah dipahami untuk layar mobile maupun desktop. Jangan menghilangkan poin penting di setiap paragraf. Untuk materi teknis, tambahkan analogi sederhana.
+const RINGKAS_PROMPT = `Susun ulang materi ini menjadi dokumen ringkasan HTML yang terstruktur, rapi, profesional, dan mudah dipahami di mobile maupun desktop. Jangan menghilangkan poin penting, definisi, tahapan, contoh, maupun analogi.
 
-WAJIB KELUARKAN HANYA FRAGMEN HTML (tanpa <html>, <head>, <body>, <style>, <script>, <svg>, atau gambar eksternal) dengan struktur dan kelas berikut:
+Sesuaikan desain dengan karakter materi, nama berkas, format berkas, dan audiens:
+1. Pilih SATU tema warna profesional pada <div class="rm-sheet ...">:
+   - rm-theme-academic (umum/etika/pengantar)
+   - rm-theme-cyber (kriptografi/keamanan/jaringan/DES/sistem operasi)
+   - rm-theme-nature (biologi/lingkungan/kesehatan/pertanian)
+   - rm-theme-royal (hukum/manajemen/politik/bisnis)
+   - rm-theme-editorial (filsafat/sejarah/sastra/humaniora)
+   - rm-theme-warm (ekonomi/akuntansi/kewirausahaan/sosial)
+   - rm-theme-data (statistika/riset/data/finansial)
+   - rm-theme-mono (catatan ringkas/teknis minimalis)
+   - rm-theme-sky (sains/informatika/teknik)
+   - rm-theme-forest (kehidupan liar/agronomi/lingkungan)
+   - rm-theme-sunset (seni/desain/komunikasi/kreatif)
+   - rm-theme-slate-gold (arsitektur/teknik sipil/industri)
 
-1. Pembungkus utama:
-<div class="rm-sheet">
+2. Pilih SATU tata letak sesuai format berkas:
+   - rm-layout-handbook untuk PDF/DOC
+   - rm-layout-slides untuk PPT/PPTX
+   - rm-layout-dashboard untuk XLS/XLSX
+   - rm-layout-notes untuk TXT
+
+3. Pilih SATU variasi banner hero:
+   - rm-hero-box (standar)
+   - rm-hero-split (tegas, garis kiri aksen)
+   - rm-hero-band (pita penuh atas)
+   - rm-hero-dark (gelap elegan)
+
+4. Pilih SATU kepadatan:
+   - rm-density-compact
+   - rm-density-normal
+   - rm-density-relaxed
+
+WAJIB KELUARKAN HANYA FRAGMEN HTML (tanpa <html>, <head>, <body>, <style>, <script>, <svg>, <img>):
+
+<div class="rm-sheet rm-theme-X rm-layout-X rm-hero-X rm-density-X">
   <div class="rm-hero">
     <h1>Judul Materi</h1>
-    <p>Ringkasan singkat 1-2 kalimat tentang isi materi.</p>
+    <p>Ringkasan 1-2 kalimat.</p>
   </div>
-  ...
+
+  <section class="rm-section">
+    <div class="rm-section-head">
+      <span class="rm-num">1</span>
+      <h2 class="rm-section-title">Judul Bagian</h2>
+    </div>
+    <p>Penjelasan...</p>
+  </section>
+
+  <div class="rm-callout blue"><div class="rm-callout-title">Analogi</div><p>...</p></div>
+  <div class="rm-callout green"><div class="rm-callout-title">Inti Konsep</div><p>...</p></div>
+  <div class="rm-callout yellow"><div class="rm-callout-title">Catatan Penting</div><p>...</p></div>
+  <div class="rm-callout red"><div class="rm-callout-title">Kesalahan Umum</div><p>...</p></div>
+  <div class="rm-callout purple"><div class="rm-callout-title">Tambahan</div><p>...</p></div>
+
+  <div class="rm-grid cols-2">
+    <div class="rm-card"><h3>Judul Kecil</h3><p>Isi singkat</p></div>
+    <div class="rm-card"><h3>Judul Kecil</h3><ul class="rm-list"><li>...</li></ul></div>
+  </div>
+
+  <div class="rm-kpi-grid">
+    <div class="rm-kpi"><strong>64 bit</strong><span>Ukuran blok DES</span></div>
+  </div>
+
+  <div class="rm-steps">
+    <div class="rm-step"><span class="rm-step-num">1</span><div>Langkah...</div></div>
+  </div>
+
+  <table class="rm-table">
+    <thead><tr><th>Kolom</th><th>Penjelasan</th></tr></thead>
+    <tbody><tr><td>...</td><td>...</td></tr></tbody>
+  </table>
+
+  <div class="rm-tree">Diagram teks rapi...</div>
+
   <div class="rm-footer">Ringkas Materi · disusun untuk memudahkan belajar</div>
 </div>
 
-2. Setiap bagian materi memakai:
-<section class="rm-section">
-  <div class="rm-section-head">
-    <span class="rm-num">1</span>
-    <h2 class="rm-section-title">Judul Bagian</h2>
-  </div>
-  <p>Penjelasan...</p>
-</section>
-
-3. Kotak sorotan (callout) memakai salah satu warna:
-<div class="rm-callout blue"><div class="rm-callout-title">Analogi</div><p>...</p></div>
-<div class="rm-callout green"><div class="rm-callout-title">Inti Konsep</div><p>...</p></div>
-<div class="rm-callout yellow"><div class="rm-callout-title">Catatan Penting</div><p>...</p></div>
-<div class="rm-callout red"><div class="rm-callout-title">Peringatan / Kesalahan Umum</div><p>...</p></div>
-<div class="rm-callout purple"><div class="rm-callout-title">Tambahan</div><p>...</p></div>
-
-4. Perbandingan / kartu sejajar memakai:
-<div class="rm-grid cols-2"> (atau cols-3)
-  <div class="rm-card"><h3>Judul Kecil</h3><p>Isi singkat</p></div>
-  <div class="rm-card"><h3>Judul Kecil</h3><ul class="rm-list"><li>...</li></ul></div>
-</div>
-
-5. Tabel memakai:
-<table class="rm-table">
-  <thead><tr><th>Kolom</th><th>Penjelasan</th></tr></thead>
-  <tbody><tr><td>...</td><td>...</td></tr></tbody>
-</table>
-
-6. Hierarki / bagan sederhana memakai:
-<div class="rm-tree">Isi diagram teks rapi...</div>
-
-7. Daftar memakai:
-<ul class="rm-list"><li>...</li></ul> atau <ol class="rm-list"><li>...</li></ol>
-
 ATURAN KETAT:
-- DILARANG KERAS memakai emoticon atau emoji unicode apa pun.
-- DILARANG memakai tag <style>, <script>, <svg>, <img>, atau tautan eksternal.
-- DILARANG memakai atribut style inline yang panjang; cukup pakai kelas di atas.
-- Selesaikan semua bagian sampai tuntas, jangan berhenti di tengah tabel atau kalimat.
+- DILARANG memakai emoticon atau emoji unicode apa pun.
+- DILARANG memakai <style>, <script>, <svg>, <img>, iframe, atau inline style panjang.
+- Hanya gunakan kelas rm-* yang tercantum.
+- Selesaikan seluruh bagian sampai akhir tanpa terputus.
 - Bahasa Indonesia yang jelas, sederhana, dan profesional.`;
 
-const SYSTEM_PROMPT = `Anda adalah penyusun dokumen materi pembelajaran berbasis HTML yang bersih, terstruktur, dan konsisten.
-Keluarkan HANYA fragmen HTML dengan kelas komponen yang ditentukan pengguna (rm-sheet, rm-hero, rm-section, rm-num, rm-section-title, rm-callout, rm-grid, rm-card, rm-table, rm-tree, rm-list, rm-footer).
+const SYSTEM_PROMPT = `Anda adalah penyusun dokumen materi pembelajaran berbasis HTML yang rapi, profesional, terstruktur, dan konsisten.
+Keluarkan HANYA fragmen HTML dengan kelas komponen rm-* yang ditentukan.
+Pilih kombinasi tema, layout, hero, dan density yang sesuai dengan topik materi dan format berkas.
 JANGAN GUNAKAN EMOTICON atau emoji.
-JANGAN GUNAKAN tag HTML di luar daftar komponen (tidak boleh script, style, svg, img, iframe).
-Jangan pernah membungkus dengan <html> atau <body>.`;
+JANGAN GUNAKAN tag script, style, svg, img, iframe, atau inline style.
+Jangan membungkus dengan <html>, <head>, atau <body>.`;
 
 const ICONS = {
   summary: `<svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h10l4 4v11H5v-15Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
@@ -426,7 +458,7 @@ async function extractTextFromFile(file, ext) {
   throw new Error("Format tidak didukung.");
 }
 
-async function buildSummary(text) {
+async function buildSummary(text, fileMeta) {
   if (!isProxyConfigured()) {
     throw new Error("Layanan ringkasan belum diatur. Pasang URL Worker terlebih dahulu.");
   }
@@ -436,6 +468,10 @@ async function buildSummary(text) {
     ? text.slice(0, maxInput) + "\n\n[Bagian akhir dipotong karena batas panjang]"
     : text;
 
+  const metaInfo = fileMeta
+    ? `Nama berkas: ${fileMeta.name}\nFormat berkas: ${(fileMeta.ext || "").toUpperCase()}\nUkuran: ${formatBytes(fileMeta.size || 0)}\n`
+    : "";
+
   const response = await fetch(PROXY_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -443,7 +479,7 @@ async function buildSummary(text) {
       model: INTERNAL_MODEL,
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
-        { role: "user", content: `${RINGKAS_PROMPT}\n\n---\nISI MATERI:\n${cleanText}` }
+        { role: "user", content: `${RINGKAS_PROMPT}\n\n---\nMETADATA BERKAS:\n${metaInfo}\nISI MATERI:\n${cleanText}` }
       ],
       temperature: 0.3,
       max_tokens: 4608
@@ -569,7 +605,7 @@ async function executeRecord(fileId) {
   setProgress(true, "Sedang mengeksekusi materi...", 35, true);
 
   try {
-    const summary = await buildSummary(record.extractedText);
+    const summary = await buildSummary(record.extractedText, record);
     record.summary = summary;
     record.summaryStatus = "done";
     await dbPut(record);
@@ -837,25 +873,96 @@ function normalizeMarkdownLegacy(md) {
   return text.trim();
 }
 
-function renderSummaryToHtml(summary) {
+function getAutoDesign(file) {
+  const ext = (file?.ext || "pdf").toLowerCase();
+  const seedStr = `${file?.name || "materi"}-${file?.size || 0}-${file?.uploadedAt || 0}`;
+  let hash = 0;
+  for (let i = 0; i < seedStr.length; i++) {
+    hash = (hash * 31 + seedStr.charCodeAt(i)) >>> 0;
+  }
+
+  const themes = [
+    "rm-theme-academic",
+    "rm-theme-cyber",
+    "rm-theme-nature",
+    "rm-theme-royal",
+    "rm-theme-editorial",
+    "rm-theme-warm",
+    "rm-theme-data",
+    "rm-theme-mono",
+    "rm-theme-sky",
+    "rm-theme-forest",
+    "rm-theme-sunset",
+    "rm-theme-slate-gold"
+  ];
+
+  const heroes = ["rm-hero-box", "rm-hero-split", "rm-hero-band", "rm-hero-dark"];
+  const densities = ["rm-density-normal", "rm-density-compact", "rm-density-relaxed"];
+
+  let layout = "rm-layout-handbook";
+  if (["ppt", "pptx"].includes(ext)) layout = "rm-layout-slides";
+  else if (["xls", "xlsx"].includes(ext)) layout = "rm-layout-dashboard";
+  else if (ext === "txt") layout = "rm-layout-notes";
+
+  return {
+    theme: themes[hash % themes.length],
+    layout,
+    hero: heroes[(hash >> 3) % heroes.length],
+    density: densities[(hash >> 5) % densities.length]
+  };
+}
+
+function ensureSheetDesignClasses(sheetEl, file) {
+  const auto = getAutoDesign(file);
+  const hasTheme = [...sheetEl.classList].some((c) => c.startsWith("rm-theme-"));
+  const hasLayout = [...sheetEl.classList].some((c) => c.startsWith("rm-layout-"));
+  const hasHero = [...sheetEl.classList].some((c) => c.startsWith("rm-hero-") && c !== "rm-hero");
+  const hasDensity = [...sheetEl.classList].some((c) => c.startsWith("rm-density-"));
+
+  if (!hasTheme) sheetEl.classList.add(auto.theme);
+  if (!hasLayout) sheetEl.classList.add(auto.layout);
+  if (!hasDensity) sheetEl.classList.add(auto.density);
+
+  const heroEl = sheetEl.querySelector(".rm-hero");
+  if (heroEl && !hasHero) {
+    heroEl.classList.add(auto.hero);
+  }
+}
+
+function renderSummaryToHtml(summary, file) {
   const raw = String(summary || "").trim();
+  const auto = getAutoDesign(file);
 
   if (/<div\s+class="rm-sheet"|<section\s+class="rm-section"|<div\s+class="rm-hero"/i.test(raw)) {
     const safe = sanitizeStructuredHtml(raw);
-    return /<div\s+class="rm-sheet"/i.test(safe)
-      ? safe
-      : `<div class="rm-sheet">${safe}</div>`;
+    const tmp = document.createElement("div");
+    tmp.innerHTML = safe;
+
+    let sheet = tmp.querySelector(".rm-sheet");
+    if (!sheet) {
+      const wrapped = document.createElement("div");
+      wrapped.className = "rm-sheet";
+      wrapped.innerHTML = safe;
+      sheet = wrapped;
+      tmp.innerHTML = "";
+      tmp.appendChild(wrapped);
+    }
+
+    ensureSheetDesignClasses(sheet, file);
+    return tmp.innerHTML;
   }
 
   const normalized = normalizeMarkdownLegacy(raw);
   const parsed = marked.parse(normalized, { breaks: true, gfm: true });
-  const safeLegacy = sanitizeStructuredHtml(parsed.replace(/<(?!\/?(?:div|section|article|header|footer|h[1-4]|p|ul|ol|li|table|thead|tbody|tr|th|td|pre|code|strong|b|em|i|blockquote|br|hr|span|mark|sup|sub)\b)[^>]+>/gi, ""));
+  const safeLegacy = sanitizeStructuredHtml(
+    parsed.replace(/<(?!\/?(?:div|section|article|header|footer|h[1-4]|p|ul|ol|li|table|thead|tbody|tr|th|td|pre|code|strong|b|em|i|blockquote|br|hr|span|mark|sup|sub)\b)[^>]+>/gi, "")
+  );
 
   return `
-    <div class="rm-sheet">
-      <div class="rm-hero">
-        <h1>Ringkasan Materi</h1>
-        <p>Disusun otomatis dengan struktur yang rapi.</p>
+    <div class="rm-sheet ${auto.theme} ${auto.layout} ${auto.density}">
+      <div class="rm-hero ${auto.hero}">
+        <h1>${escapeHtml(file?.name || "Ringkasan Materi")}</h1>
+        <p>Disusun otomatis dengan struktur dan tampilan yang disesuaikan.</p>
       </div>
       <div class="rm-legacy-md">${safeLegacy}</div>
     </div>
@@ -868,7 +975,7 @@ function openSummaryModal(file) {
   if (file.summary) {
     const content = document.createElement("div");
     content.className = "summary-content";
-    content.innerHTML = renderSummaryToHtml(file.summary);
+    content.innerHTML = renderSummaryToHtml(file.summary, file);
     wrapper.appendChild(content);
 
     const actions = document.createElement("div");
@@ -897,7 +1004,7 @@ function openSummaryModal(file) {
 function buildPrintableArea(file) {
   const area = document.createElement("div");
   area.id = "printArea";
-  area.innerHTML = renderSummaryToHtml(file.summary || "");
+  area.innerHTML = renderSummaryToHtml(file.summary || "", file);
   return area;
 }
 
@@ -913,7 +1020,7 @@ async function downloadSummaryPdf(file) {
   const area = buildPrintableArea(file);
   document.body.appendChild(area);
 
-  showToast("info", "Menyiapkan cetak PDF", "Pada dialog cetak, pilih tujuan Simpan sebagai PDF.");
+  showToast("info", "Menyiapkan cetak PDF", "Pada dialog cetak, pilih tujuan Simpan sebagai PDF dan aktifkan grafik latar belakang.");
 
   const cleanup = () => {
     const el = document.getElementById("printArea");
