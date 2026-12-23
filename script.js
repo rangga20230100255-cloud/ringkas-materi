@@ -8,7 +8,8 @@ const DONATION_URL = "https://trakteer.id/kingeto";
 const CREATOR_NAME = "eto";
 const CREATOR_HANDLE = "@kingeto";
 
-const RINGKAS_PROMPT = `buat materi baru dari materi ini dengan penjelasan yang mudah di pahami dan mengerti dengan bahasa yang jelas dan sederhana tanpa menghilangkan poin penting di setiap paragrafnya untuk materi yang teknis tambahkan logika sederhana berbasis analogi kalau perlu, juga tambahkan gambar yang sesuai dengan desain yang konsisten dan bersih terstruktur, pastikan seluruh tata letak, paragraf, tabel, dan ilustrasi fleksibel serta nyaman dibaca baik di layar mobile maupun desktop, JANGAN GUNAKAN EMOTICON`;
+const RINGKAS_PROMPT = `Buat materi baru dari materi ini dengan penjelasan yang mudah dipahami, bahasa jelas dan sederhana, tanpa menghilangkan poin penting di setiap paragraf. Untuk materi teknis, tambahkan analogi sederhana bila perlu. Gunakan format Markdown standar: judul, paragraf ringkas, daftar poin, dan tabel Markdown biasa (dengan pipa |). 
+JANGAN menulis kode HTML mentah seperti <table> atau <svg>. JANGAN GUNAKAN EMOTICON.`;
 
 const SYSTEM_PROMPT = `Anda adalah penyusun materi pembelajaran yang rapi, bersih, terstruktur, dan responsif.
 Patuhi instruksi pengguna dengan ketat.
