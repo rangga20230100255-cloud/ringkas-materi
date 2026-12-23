@@ -6,7 +6,7 @@
   --surface-hover: #161a24;
   --border: rgba(255, 255, 255, 0.1);
   --border-strong: rgba(255, 255, 255, 0.22);
- 
+
   --text: #f3f5f8;
   --text-strong: #ffffff;
   --text-dim: #7e8696;
@@ -76,6 +76,7 @@ body {
   display: none !important;
 }
 
+/* Navbar */
 .navbar {
   position: sticky;
   top: 0;
@@ -206,6 +207,7 @@ body {
   box-shadow: 0 0 20px var(--accent-glow);
 }
 
+/* Hero */
 .hero {
   position: relative;
   padding: 78px 20px 52px;
@@ -291,6 +293,7 @@ body {
   color: var(--text-dim);
 }
 
+/* Dropzone tunggal dinamis */
 .dropzone {
   position: relative;
   margin-top: 34px;
@@ -409,7 +412,7 @@ body {
   line-height: 1.5;
 }
 
-/* Progress dengan tombol pratinjau saat eksekusi */
+/* Progress */
 .progress-box {
   margin-top: 14px;
   background: var(--surface);
@@ -502,6 +505,7 @@ body {
   to { transform: translateX(100%); }
 }
 
+/* Library */
 .library {
   padding: 24px 20px 88px;
 }
@@ -879,9 +883,11 @@ body {
   gap: 8px;
 }
 
+/* Isi ringkasan Markdown */
 .summary-content {
   max-width: 100%;
   overflow-x: auto;
+  word-break: break-word;
 }
 
 .summary-content h1,
@@ -902,18 +908,48 @@ body {
   margin-bottom: 12px;
 }
 
+.summary-content blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  color: var(--text-dim);
+  margin: 12px 0;
+}
+
 .summary-content table {
   width: 100%;
   border-collapse: collapse;
   margin: 12px 0;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
 }
 
 .summary-content th,
 .summary-content td {
   border: 1px solid var(--border);
-  padding: 8px 10px;
+  padding: 7px 10px;
   text-align: left;
+  vertical-align: top;
+  word-break: break-word;
+}
+
+.summary-content th {
+  font-weight: 700;
+  background: var(--bg-soft);
+}
+
+.summary-content pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.summary-content code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
 }
 
 .summary-content svg,
@@ -923,10 +959,9 @@ body {
   display: block;
   margin: 14px auto;
   border-radius: 10px;
-  background: #ffffff;
-  padding: 8px;
 }
 
+/* Donasi */
 .donation-sheet {
   display: flex;
   flex-direction: column;
@@ -1003,6 +1038,7 @@ body {
   word-break: break-all;
 }
 
+/* Dialog konfirmasi */
 .confirm-layer {
   z-index: 90;
 }
@@ -1078,6 +1114,7 @@ body {
   gap: 8px;
 }
 
+/* Toast */
 .toast-stack {
   position: fixed;
   right: 18px;
@@ -1185,6 +1222,101 @@ body {
   to { transform: scaleX(0); }
 }
 
+/* Mode Cetak PDF (window.print) */
+#printArea {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #printArea,
+  #printArea * {
+    visibility: visible !important;
+  }
+
+  #printArea {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif !important;
+    font-size: 11.5pt !important;
+    line-height: 1.6 !important;
+  }
+
+  #printArea h1,
+  #printArea h2,
+  #printArea h3 {
+    color: #060913 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  #printArea p,
+  #printArea li,
+  #printArea tr,
+  #printArea th,
+  #printArea td,
+  #printArea table,
+  #printArea pre,
+  #printArea blockquote {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #printArea thead {
+    display: table-header-group;
+  }
+
+  #printArea table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 10px 0 !important;
+  }
+
+  #printArea th,
+  #printArea td {
+    border: 1px solid #94a3b8 !important;
+    padding: 5px 7px !important;
+    text-align: left !important;
+    vertical-align: top !important;
+    word-break: break-word !important;
+  }
+
+  #printArea th {
+    background: #f1f5f9 !important;
+    font-weight: 700 !important;
+  }
+
+  #printArea pre {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 8px 10px !important;
+  }
+}
+
+/* Mobile */
 @media (max-width: 720px) {
   .hero {
     padding: 52px 14px 40px;
