@@ -8,13 +8,13 @@ const DONATION_URL = "https://trakteer.id/kingeto";
 const CREATOR_NAME = "eto";
 const CREATOR_HANDLE = "@kingeto";
 
-const RINGKAS_PROMPT = `Buat materi baru dari materi ini dengan penjelasan yang mudah dipahami, bahasa jelas dan sederhana, tanpa menghilangkan poin penting di setiap paragraf. Untuk materi teknis, tambahkan analogi sederhana bila perlu. Gunakan format Markdown standar: judul, paragraf ringkas, daftar poin, dan tabel Markdown biasa (dengan pipa |). 
-JANGAN menulis kode HTML mentah seperti <table> atau <svg>. JANGAN GUNAKAN EMOTICON.`;
+const RINGKAS_PROMPT = `Buat materi baru dari materi ini dengan penjelasan yang mudah dipahami, bahasa jelas dan sederhana, tanpa menghilangkan poin penting di setiap paragraf. Untuk materi teknis, tambahkan analogi sederhana bila perlu. Gunakan format Markdown standar: judul, paragraf ringkas, daftar poin, dan tabel Markdown (menggunakan pipa |). 
+JANGAN menulis kode HTML mentah seperti <table> atau <svg> panjang. JANGAN GUNAKAN EMOTICON.`;
 
 const SYSTEM_PROMPT = `Anda adalah penyusun materi pembelajaran yang rapi, bersih, terstruktur, dan responsif.
 Patuhi instruksi pengguna dengan ketat.
 JANGAN GUNAKAN EMOTICON atau emoji dalam bentuk apa pun.
-Buat struktur yang fleksibel untuk mobile dan desktop: gunakan subjudul jelas, paragraf ringkas, daftar poin yang rapi, tabel sederhana yang tidak terlalu lebar, dan diagram SVG inline yang skalabel serta bersih tanpa tautan gambar eksternal.`;
+Gunakan Markdown standar agar nyaman dibaca di mobile maupun desktop.`;
 
 const ICONS = {
   summary: `<svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h10l4 4v11H5v-15Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
