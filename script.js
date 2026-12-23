@@ -377,20 +377,21 @@ async function buildSummary(text) {
     throw new Error("Layanan ringkasan belum diatur. Pasang URL Worker terlebih dahulu.");
   }
 
-  const truncated = text.length > 32000
-    ? text.slice(0, 32000) + "\n\n[Bagian akhir dipotong agar sesuai batas panjang]"
+  const maxInput = 150000;
+  const cleanText = text.length > maxInput
+    ? text.slice(0, maxInput) + "\n\n[Bagian akhir dipotong karena batas panjang]"
     : text;
 
   const response = await fetch(PROXY_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: INTERNAL_MODEL,
+      model: "auto",
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
-        { role: "user", content: `${RINGKAS_PROMPT}\n\n---\nISI MATERI:\n${truncated}` }
+        { role: "user", content: `${RINGKAS_PROMPT}\n\n---\nISI MATERI:\n${cleanText}` }
       ],
-      temperature: 0.4,
+      temperature: 0.35,
       max_tokens: 4096
     })
   });
@@ -409,7 +410,7 @@ async function buildSummary(text) {
   }
 
   const content = data.choices?.[0]?.message?.content;
-  if (!content) throw new Error("Hasil ringkasan kosong.");
+  if (!content || !content.trim()) throw new Error("Hasil ringkasan kosong.");
   return content;
 }
 
