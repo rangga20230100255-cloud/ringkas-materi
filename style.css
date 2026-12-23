@@ -293,7 +293,7 @@ body {
   color: var(--text-dim);
 }
 
-/* Dropzone tunggal dinamis */
+/* Dropzone */
 .dropzone {
   position: relative;
   margin-top: 34px;
@@ -319,10 +319,6 @@ body {
   background: var(--surface-hover);
   transform: translateY(-3px);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22), 0 0 0 4px var(--accent-wash);
-}
-
-.dropzone:active {
-  transform: translateY(-1px) scale(0.995);
 }
 
 .dropzone.dragover {
@@ -737,8 +733,8 @@ body {
 
 .modal-card {
   position: relative;
-  width: min(760px, 100%);
-  max-height: 88vh;
+  width: min(860px, 100%);
+  max-height: 90vh;
   background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: 18px;
@@ -837,11 +833,12 @@ body {
 }
 
 .modal-body {
-  padding: 20px;
+  padding: 22px;
   overflow-y: auto;
   color: var(--text);
   line-height: 1.7;
   font-size: 0.94rem;
+  background: var(--bg-soft);
 }
 
 .modal-body::-webkit-scrollbar {
@@ -862,7 +859,7 @@ body {
 }
 
 .modal-notice-card {
-  background: var(--bg-soft);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 16px;
@@ -883,83 +880,266 @@ body {
   gap: 8px;
 }
 
-/* Isi ringkasan Markdown */
-.summary-content {
-  max-width: 100%;
-  overflow-x: auto;
-  word-break: break-word;
+/* ============================================================
+   DOKUMEN RINGKASAN (Gaya seperti 1-etika.pdf)
+   ============================================================ */
+.rm-sheet {
+  background: #ffffff;
+  color: #1e293b;
+  font-family: "Inter", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.62;
+  border-radius: 14px;
+  padding: 26px 28px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e2e8f0;
+  max-width: 820px;
+  margin: 0 auto;
 }
 
-.summary-content h1,
-.summary-content h2,
-.summary-content h3 {
-  color: var(--text-strong);
-  margin: 16px 0 8px;
+.rm-hero {
+  background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
+  color: #ffffff;
+  padding: 22px 24px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+}
+
+.rm-hero h1 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0 0 6px;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.rm-hero p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.94);
+  line-height: 1.5;
+}
+
+.rm-section {
+  margin-bottom: 22px;
+}
+
+.rm-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.rm-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.rm-section-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
   line-height: 1.3;
 }
 
-.summary-content p {
-  margin-bottom: 11px;
+.rm-section p {
+  margin: 0 0 10px;
+  color: #334155;
 }
 
-.summary-content ul,
-.summary-content ol {
+.rm-list {
   padding-left: 20px;
-  margin-bottom: 12px;
+  margin: 8px 0 12px;
+  color: #334155;
 }
 
-.summary-content blockquote {
-  border-left: 3px solid var(--accent);
-  padding-left: 12px;
-  color: var(--text-dim);
+.rm-list li {
+  margin-bottom: 5px;
+}
+
+/* Kotak sorotan / callout */
+.rm-callout {
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border: 1px solid;
+  border-left-width: 4px;
+  font-size: 0.9rem;
+}
+
+.rm-callout-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.rm-callout p:last-child {
+  margin-bottom: 0;
+}
+
+.rm-callout.blue {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  border-left-color: #0284c7;
+}
+.rm-callout.blue .rm-callout-title { color: #0369a1; }
+
+.rm-callout.yellow {
+  background: #fffbeb;
+  border-color: #fde68a;
+  border-left-color: #d97706;
+}
+.rm-callout.yellow .rm-callout-title { color: #92400e; }
+
+.rm-callout.green {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  border-left-color: #059669;
+}
+.rm-callout.green .rm-callout-title { color: #065f46; }
+
+.rm-callout.red {
+  background: #fef2f2;
+  border-color: #fecaca;
+  border-left-color: #dc2626;
+}
+.rm-callout.red .rm-callout-title { color: #991b1b; }
+
+.rm-callout.purple {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  border-left-color: #7c3aed;
+}
+.rm-callout.purple .rm-callout-title { color: #5b21b6; }
+
+/* Grid kartu */
+.rm-grid {
+  display: grid;
+  gap: 12px;
   margin: 12px 0;
 }
 
-.summary-content table {
+.rm-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rm-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rm-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.rm-card h3 {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.rm-card p {
+  font-size: 0.83rem;
+  color: #475569;
+  margin: 0 0 4px;
+  line-height: 1.5;
+}
+
+.rm-card ul {
+  margin: 4px 0 0 16px;
+  padding: 0;
+  font-size: 0.83rem;
+  color: #475569;
+}
+
+.rm-card li {
+  margin-bottom: 3px;
+}
+
+/* Tabel bergaya */
+.rm-table {
   width: 100%;
   border-collapse: collapse;
   margin: 12px 0;
-  font-size: 0.88rem;
-}
-
-.summary-content th,
-.summary-content td {
-  border: 1px solid var(--border);
-  padding: 7px 10px;
-  text-align: left;
-  vertical-align: top;
-  word-break: break-word;
-}
-
-.summary-content th {
-  font-weight: 700;
-  background: var(--bg-soft);
-}
-
-.summary-content pre {
-  white-space: pre-wrap;
-  word-break: break-word;
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
+  font-size: 0.85rem;
   border-radius: 8px;
-  padding: 10px 12px;
-  overflow-x: auto;
-  margin: 12px 0;
+  overflow: hidden;
 }
 
-.summary-content code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.86em;
+.rm-table thead th {
+  background: #0284c7;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid #0284c7;
 }
 
-.summary-content svg,
-.summary-content img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-  margin: 14px auto;
+.rm-table tbody td {
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  vertical-align: top;
+}
+
+.rm-table tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+/* Diagram pohon */
+.rm-tree {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
   border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #1e293b;
+  white-space: pre-wrap;
+  overflow-x: auto;
 }
+
+/* Footer dokumen */
+.rm-footer {
+  margin-top: 24px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+/* Fallback Markdown lama */
+.rm-legacy-md h1,
+.rm-legacy-md h2,
+.rm-legacy-md h3 {
+  color: #0f172a;
+  margin: 14px 0 8px;
+  line-height: 1.3;
+}
+.rm-legacy-md p { margin-bottom: 10px; color: #334155; }
+.rm-legacy-md ul, .rm-legacy-md ol { padding-left: 20px; margin-bottom: 12px; }
+.rm-legacy-md table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.85rem; }
+.rm-legacy-md th, .rm-legacy-md td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; }
+.rm-legacy-md th { background: #f1f5f9; font-weight: 700; }
 
 /* Donasi */
 .donation-sheet {
@@ -1222,7 +1402,7 @@ body {
   to { transform: scaleX(0); }
 }
 
-/* Mode Cetak PDF (window.print) */
+/* Mode Cetak PDF */
 #printArea {
   display: none;
 }
@@ -1230,12 +1410,15 @@ body {
 @media print {
   @page {
     size: A4;
-    margin: 16mm 14mm;
+    margin: 12mm 12mm;
   }
 
+  html,
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #1e293b !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   body * {
@@ -1245,6 +1428,8 @@ body {
   #printArea,
   #printArea * {
     visibility: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   #printArea {
@@ -1253,66 +1438,49 @@ body {
     left: 0 !important;
     top: 0 !important;
     width: 100% !important;
-    max-width: none !important;
     margin: 0 !important;
     padding: 0 !important;
     background: #ffffff !important;
-    color: #0f172a !important;
-    font-family: "Inter", "Segoe UI", system-ui, sans-serif !important;
-    font-size: 11.5pt !important;
-    line-height: 1.6 !important;
   }
 
-  #printArea h1,
-  #printArea h2,
-  #printArea h3 {
-    color: #060913 !important;
-    break-after: avoid;
-    page-break-after: avoid;
+  #printArea .rm-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    background: #ffffff !important;
   }
 
-  #printArea p,
-  #printArea li,
-  #printArea tr,
-  #printArea th,
-  #printArea td,
-  #printArea table,
-  #printArea pre,
-  #printArea blockquote {
+  #printArea .rm-hero {
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
-  #printArea thead {
+  #printArea .rm-section-head {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  #printArea .rm-callout,
+  #printArea .rm-card,
+  #printArea .rm-tree,
+  #printArea .rm-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #printArea .rm-table thead {
     display: table-header-group;
   }
 
-  #printArea table {
-    width: 100% !important;
-    border-collapse: collapse !important;
-    margin: 10px 0 !important;
+  #printArea .rm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 
-  #printArea th,
-  #printArea td {
-    border: 1px solid #94a3b8 !important;
-    padding: 5px 7px !important;
-    text-align: left !important;
-    vertical-align: top !important;
-    word-break: break-word !important;
-  }
-
-  #printArea th {
-    background: #f1f5f9 !important;
-    font-weight: 700 !important;
-  }
-
-  #printArea pre {
-    white-space: pre-wrap !important;
-    word-break: break-word !important;
-    background: #f8fafc !important;
-    border: 1px solid #cbd5e1 !important;
-    padding: 8px 10px !important;
+  #printArea .rm-grid.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }
 }
 
@@ -1348,7 +1516,7 @@ body {
 
   .modal-card {
     width: 100%;
-    max-height: 88vh;
+    max-height: 90vh;
     border-radius: 20px 20px 0 0;
     animation: sheetUp 0.32s cubic-bezier(0.22, 1.15, 0.36, 1) both;
   }
@@ -1377,5 +1545,14 @@ body {
     left: 14px;
     bottom: 14px;
     width: auto;
+  }
+
+  .rm-sheet {
+    padding: 18px 16px;
+  }
+
+  .rm-grid.cols-2,
+  .rm-grid.cols-3 {
+    grid-template-columns: 1fr;
   }
 }
